@@ -1,0 +1,68 @@
+{
+  "name": "cz-business-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Czech business identifiers, bank accounts, QR payments, ISDOC invoices and an ARES client. No runtime dependencies.",
+  "license": "MIT",
+  "author": "Jan Nedbal",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "bin": {
+    "czkit": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./qr": {
+      "types": "./dist/qr/index.d.ts",
+      "default": "./dist/qr/index.js"
+    },
+    "./isdoc": {
+      "types": "./dist/isdoc/index.d.ts",
+      "default": "./dist/isdoc/index.js"
+    },
+    "./ares": {
+      "types": "./dist/ares/index.d.ts",
+      "default": "./dist/ares/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
+    "build:demo": "npm run build && node scripts/build-demo.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "banks:generate": "node scripts/generate-bank-codes.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "20.19.43",
+    "@types/qrcode": "1.5.6",
+    "@vitest/coverage-v8": "4.1.12",
+    "esbuild": "0.28.2",
+    "eslint": "10.17.0",
+    "fast-check": "4.11.1",
+    "jsqr": "1.4.0",
+    "node-schematron": "2.1.0",
+    "prettier": "3.10.3",
+    "qrcode": "1.5.4",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "4.1.12",
+    "xmllint-wasm": "5.3.0"
+  }
+}
