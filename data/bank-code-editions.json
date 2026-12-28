@@ -1,0 +1,16 @@
+[
+  {
+    "edition": 256,
+    "validFrom": "2026-12-01",
+    "file": "kody_bank_CR_256.csv",
+    "source": "https://www.cnb.cz/cs/platebni-styk/.galleries/ucty_kody_bank/download/kody_bank_CR.csv",
+    "retrieved": "2026-12-28"
+  },
+  {
+    "edition": 257,
+    "validFrom": "2027-01-04",
+    "file": "kody_bank_CR_257.csv",
+    "source": "https://www.cnb.cz/cs/platebni-styk/.galleries/ucty_kody_bank/download/kody_bank_CR_257.csv",
+    "retrieved": "2026-12-28"
+  }
+]
