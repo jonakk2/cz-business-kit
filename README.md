@@ -76,8 +76,8 @@ The checks are `npm run lint`, `npm run typecheck` and `npm test`.
   unknown bank code does not make an account number invalid.
 - **QR codes** have been tested against another encoder and a decoder, not with the apps of individual banks. There is no numeric
   or kanji mode and no ECI header; text outside ASCII is written as UTF-8.
-- **Reading payment strings** is more lenient than the specification in three places: amounts such as `+.5`, checksums in lower
-  case and any number of alternative accounts are accepted. Building them is strict.
+- **Reading payment strings** is more lenient than the specification in three places: amounts such as `+.5`, any number of
+  alternative accounts, and checksums in lower case or without zeros on the left, which get a warning. Building them is strict.
 - For IBAN, the length is checked only for Czech accounts, the check digits for all countries.
 - The API is not final. The error codes will get longer names (`checksum` becomes `ico-checksum`), so that they stay
   unambiguous when several calls share one handler.

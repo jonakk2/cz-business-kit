@@ -255,8 +255,11 @@ export function parseSpayd(input: string): Result<ParsedSpayd, SpaydErrorCode> {
     const crc = raw.get('CRC32');
     let crcState: ParsedSpayd['crc'] = 'absent';
     if (crc !== undefined) {
+      // Some generators print the number with "%x": in lower case and without zeros on the left.
+      const written = crc.toUpperCase().padStart(8, '0');
+      if (written !== crc) warnings.push('CRC32 is not eight characters 0-9 and A-F');
       const others = parts.filter((part) => !part.startsWith('CRC32:'));
-      crcState = spaydCrc(version, others) === crc ? 'match' : 'mismatch';
+      crcState = spaydCrc(version, others) === written ? 'match' : 'mismatch';
     }
     return ok({ version, payment, crc: crcState, warnings });
   } catch (error) {

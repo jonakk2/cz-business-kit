@@ -85,6 +85,21 @@ describe('SPAYD against published strings', () => {
     expect(unwrap(parseSpayd(text.replace('100.00', '100.01'))).crc).toBe('mismatch');
   });
 
+  it('reads a checksum in lower case or without zeros on the left, and warns', () => {
+    const warnings = ['CRC32 is not eight characters 0-9 and A-F'];
+    const lower = `SPD*1.0*${ACC}*AM:100.00*CC:CZK*CRC32:aad80227`;
+    expect(unwrap(parseSpayd(lower))).toMatchObject({ crc: 'match', warnings });
+    expect(unwrap(parseSpayd(lower.replace('100.00', '100.01')))).toMatchObject({
+      crc: 'mismatch',
+      warnings,
+    });
+    // The correct checksum is 05296924.
+    const short =
+      'SPD*1.0*ACC:CZ4101000000001234567901+KOMBCZPP*AM:1200.00*CC:CZK*X-VS:123456789*CRC32:5296924';
+    expect(unwrap(parseSpayd(short))).toMatchObject({ crc: 'match', warnings });
+    expect(unwrap(parseSpayd(lower.toUpperCase()))).toMatchObject({ crc: 'match', warnings: [] });
+  });
+
   it('has a CRC-32 equal to the one in zlib', () => {
     fc.assert(
       fc.property(fc.uint8Array({ maxLength: 300 }), (bytes) => {
